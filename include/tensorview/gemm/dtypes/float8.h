@@ -1061,6 +1061,7 @@ struct equivalent_data_type<float_e5m2_t> {
 //
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
+#if !defined(__CUDACC_RTC__)
 namespace CUDA_NAMESPACE_STD {
 
 /// Numeric limits common to all float8 types
@@ -1132,6 +1133,7 @@ struct numeric_limits<tv::float_e5m2_t>  :
 };
 
 }  // namespace std
+#endif
 //
 // User-defined literals
 //

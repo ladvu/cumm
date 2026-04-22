@@ -840,8 +840,10 @@ class MaskTileIterator(bases.GemmInputIterator):
                 code.raw(f"""
                 residue_offset_ = {val_str};
                 """)
+        # ternary: NVRTC's default C++14 mode ships no <algorithm>/std::min.
         min_val = f"""
-        std::min(threadblock_offset[{self.advance_axis}] + residue_size, extent_[{self.advance_axis}])
+        ((threadblock_offset[{self.advance_axis}] + residue_size) < extent_[{self.advance_axis}] ?
+            (threadblock_offset[{self.advance_axis}] + residue_size) : extent_[{self.advance_axis}])
         """
 
         if self.advance_axis == 1:

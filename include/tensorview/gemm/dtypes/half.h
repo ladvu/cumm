@@ -497,9 +497,9 @@ half_t copysign(half_t const &a, half_t const &b) {
 //
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
+#if !defined(__CUDACC_RTC__)
 namespace CUDA_NAMESPACE_STD {
 
-#if !defined(__CUDACC_RTC__)
 /// Numeric limits
 template <> struct numeric_limits<tv::half_t> {
   static bool const is_specialized = true;
@@ -544,9 +544,9 @@ template <> struct numeric_limits<tv::half_t> {
   /// Returns smallest finite value
   static tv::half_t denorm_min() { return tv::half_t::bitcast(0x0001); }
 };
-#endif
 
 } // namespace std
+#endif
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 //

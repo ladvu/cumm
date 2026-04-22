@@ -245,9 +245,9 @@ bfloat16_t copysign(bfloat16_t const &a, bfloat16_t const &b) {
 //
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
+#if !defined(__CUDACC_RTC__)
 namespace CUDA_NAMESPACE_STD {
 
-#if !defined(__CUDACC_RTC__)
 /// Numeric limits
 template <> struct numeric_limits<tv::bfloat16_t> {
   static bool const is_specialized = true;
@@ -303,9 +303,9 @@ template <> struct numeric_limits<tv::bfloat16_t> {
   TV_HOST_DEVICE_INLINE
   static tv::bfloat16_t denorm_min() { return tv::bfloat16_t::bitcast(0x1); }
 };
-#endif
 
 } // namespace std
+#endif
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 //

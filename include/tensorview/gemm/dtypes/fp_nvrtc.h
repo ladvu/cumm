@@ -11,10 +11,11 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-#pragma once 
+#pragma once
 namespace tv {
-#if ((__CUDACC_VER_MAJOR__ >= 13) || (__CUDACC_VER_MAJOR__ == 12 && __CUDACC_VER_MINOR__ >= 6))
-#else 
+// NVRTC does not ship <math.h>/<cmath> macros for FP_NAN et al. on any CUDA
+// version we've tried (12.1–13.x); keep the fallback unconditional.
+#if !defined(FP_NAN)
 enum  {
     FP_NAN =
 # define FP_NAN 0

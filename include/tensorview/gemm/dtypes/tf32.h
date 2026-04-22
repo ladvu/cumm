@@ -237,9 +237,9 @@ tfloat32_t copysign(tfloat32_t const &a, tfloat32_t const &b) {
 //
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
+#if !defined(__CUDACC_RTC__)
 namespace CUDA_NAMESPACE_STD {
 
-#if !defined(__CUDACC_RTC__)
 /// Numeric limits
 template <> struct numeric_limits<tv::tfloat32_t> {
   static bool const is_specialized = true;
@@ -290,11 +290,11 @@ template <> struct numeric_limits<tv::tfloat32_t> {
   /// Returns smallest finite value
   static tv::tfloat32_t denorm_min() { return tv::tfloat32_t::bitcast(0x1); }
 };
-#endif
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
 } // namespace std
+#endif
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 //
